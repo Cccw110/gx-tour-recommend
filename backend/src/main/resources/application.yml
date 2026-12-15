@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gx-tour-backend
+  # 数据库账号密码等敏感配置放在 backend/application-local.yml，该文件不提交仓库；
+  # 也可以通过环境变量 DB_USERNAME / DB_PASSWORD 注入。
+  config:
+    import: optional:file:./application-local.yml
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://localhost:3306/gx_tour?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+  cache:
+    type: simple
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      logic-delete-field: null
+
+# 业务配置
+gx:
+  jwt:
+    # JWT 签名密钥（至少 32 个字符），本地开发写在 backend/application-local.yml，
+    # 也可通过环境变量 JWT_SECRET 注入；不要提交到仓库
+    secret: ${JWT_SECRET:}
+    # token 有效期（小时）
+    expire-hours: 72
+  cors:
+    allowed-origins: http://localhost:5173,http://127.0.0.1:5173
+  wx:
+    # 微信小程序 AppID / AppSecret；未配置时 /api/wx/login 使用模拟 openid 便于本地开发
+    appid: ""
+    secret: ""
+
+logging:
+  level:
+    com.gx.tour: debug

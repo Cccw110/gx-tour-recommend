@@ -1,0 +1,95 @@
+<view class="explore">
+  <!-- 顶部筛选区 -->
+  <view class="top-bar">
+    <view class="search-bar">
+      <view class="search-box">
+        <text class="search-icon">⌕</text>
+        <input
+          class="search-input"
+          value="{{inputKw}}"
+          placeholder="搜索景点名称、关键词"
+          confirm-type="search"
+          bindinput="onInput"
+          bindconfirm="onSearch"
+          bindfocus="onFocus"
+          bindblur="onBlur"
+        />
+        <text wx:if="{{inputKw}}" class="search-clear" bindtap="onClear">✕</text>
+      </view>
+      <view class="search-btn" bindtap="onSearch">搜索</view>
+    </view>
+
+    <!-- 搜索历史 -->
+    <view wx:if="{{showHistory && history.length}}" class="history-panel">
+      <view class="history-head">
+        <text class="history-title">搜索历史</text>
+        <text class="history-clear" bindtap="clearHistory">清空</text>
+      </view>
+      <view class="history-list">
+        <view class="history-item" wx:for="{{history}}" wx:key="*this" data-kw="{{item}}" bindtap="onHistoryTap">
+          <text class="history-text line-1">{{item}}</text>
+          <text class="history-del" data-kw="{{item}}" catchtap="removeHistory">✕</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 城市 -->
+    <scroll-view class="filter-scroll" scroll-x enable-flex>
+      <view class="filter-item {{cityId === 0 ? 'active' : ''}}" data-id="0" bindtap="onCityTap">全部</view>
+      <view
+        class="filter-item {{cityId === item.id ? 'active' : ''}}"
+        wx:for="{{cities}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onCityTap"
+      >{{item.name}}</view>
+    </scroll-view>
+
+    <!-- 主题标签 -->
+    <scroll-view class="filter-scroll" scroll-x enable-flex>
+      <view class="filter-item tag-item {{tagId === 0 ? 'active' : ''}}" data-id="0" bindtap="onTagTap">全部主题</view>
+      <view
+        class="filter-item tag-item {{tagId === item.id ? 'active' : ''}}"
+        wx:for="{{tags}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onTagTap"
+      >{{item.name}}</view>
+    </scroll-view>
+
+    <!-- 季节 -->
+    <view class="season-row">
+      <view class="season-item {{season === '' ? 'active' : ''}}" data-value="" bindtap="onSeasonTap">全部季节</view>
+      <view
+        class="season-item {{season === item.value ? 'active' : ''}}"
+        wx:for="{{seasons}}"
+        wx:key="value"
+        data-value="{{item.value}}"
+        bindtap="onSeasonTap"
+      >{{item.label}}</view>
+    </view>
+
+    <!-- 排序 -->
+    <view class="sort-row">
+      <view
+        class="sort-item {{sort === item.value ? 'active' : ''}}"
+        wx:for="{{sorts}}"
+        wx:key="value"
+        data-value="{{item.value}}"
+        bindtap="onSortTap"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- 结果 -->
+  <view class="page-wrap result-wrap">
+    <view wx:if="{{total}}" class="result-count">共 {{total}} 个景点</view>
+
+    <spot-card wx:for="{{spots}}" wx:key="id" spot="{{item}}" mode="list"></spot-card>
+
+    <empty wx:if="{{inited && !loading && !spots.length}}" text="没有找到匹配的景点" tip="试试更换城市、主题或关键词"></empty>
+
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+    <view wx:elif="{{spots.length && !hasMore}}" class="loading">已经到底啦</view>
+  </view>
+</view>

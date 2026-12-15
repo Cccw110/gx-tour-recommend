@@ -1,0 +1,129 @@
+<view class="home">
+  <!-- 顶部品牌与搜索 -->
+  <view class="hero">
+    <view class="hero-title">云游广西</view>
+    <view class="hero-sub">指尖上的旅行 · 一次看尽八桂山水</view>
+    <view class="search-box" bindtap="goSearch">
+      <text class="search-icon">⌕</text>
+      <text class="search-placeholder">搜索景点、城市、攻略</text>
+    </view>
+  </view>
+
+  <!-- 地图导览 -->
+  <view class="map-card">
+    <map
+      class="map"
+      latitude="{{center.lat}}"
+      longitude="{{center.lng}}"
+      scale="{{scale}}"
+      markers="{{markers}}"
+      bindmarkertap="onMarkerTap"
+      show-location="{{false}}"
+      enable-zoom="{{true}}"
+      enable-scroll="{{true}}"
+    ></map>
+    <view class="map-tip">点击地图上的标记可查看景点详情</view>
+  </view>
+
+  <!-- 公告条 -->
+  <view wx:if="{{topNotice}}" class="notice-bar" bindtap="goTopNotice">
+    <text class="notice-icon">◉</text>
+    <text class="notice-title line-1">{{topNotice.title}}</text>
+    <text class="notice-arrow">›</text>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-grid">
+    <view class="quick-item" data-url="/pages/rank/rank" bindtap="goQuick">
+      <text class="quick-icon">▲</text>
+      <text class="quick-label">旅行榜单</text>
+    </view>
+    <view class="quick-item" data-url="/pages/nearby/nearby" bindtap="goQuick">
+      <text class="quick-icon">⌖</text>
+      <text class="quick-label">附近景点</text>
+    </view>
+    <view class="quick-item quick-accent" data-url="/pages/signin/signin" bindtap="goQuick">
+      <text class="quick-icon">◎</text>
+      <text class="quick-label">签到有礼</text>
+    </view>
+    <view class="quick-item" data-url="/pages/notice/notice" bindtap="goQuick">
+      <text class="quick-icon">▤</text>
+      <text class="quick-label">景区公告</text>
+    </view>
+  </view>
+
+  <!-- 智能推荐入口 -->
+  <view class="recommend-banner" bindtap="goRecommend">
+    <view class="rb-icon">AI</view>
+    <view class="rb-text">
+      <text class="rb-title">智能线路推荐</text>
+      <text class="rb-sub">3 步填写偏好，为你匹配广西线路</text>
+    </view>
+    <text class="rb-arrow">›</text>
+  </view>
+
+  <!-- 热门推荐 -->
+  <view class="section">
+    <view class="section-head">
+      <text class="section-title">热门推荐</text>
+      <text class="section-more" bindtap="goSearch">全部 ›</text>
+    </view>
+    <scroll-view class="hot-scroll" scroll-x enable-flex>
+      <view class="hot-item" wx:for="{{hotSpots}}" wx:key="id">
+        <spot-card spot="{{item}}" mode="grid"></spot-card>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 目的地 -->
+  <view class="section">
+    <view class="section-head">
+      <text class="section-title">广西十四市</text>
+    </view>
+    <view class="city-grid">
+      <view class="city-item" wx:for="{{cities}}" wx:key="id" data-id="{{item.id}}" bindtap="goCity">
+        <text class="city-name">{{item.name}}</text>
+        <text class="city-count">{{item.spotCount}} 个景点</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 为你推荐线路 -->
+  <view class="section">
+    <view class="section-head">
+      <text class="section-title">为你推荐</text>
+      <text class="section-more" bindtap="goRouteList">全部线路 ›</text>
+    </view>
+    <view class="route-item" wx:for="{{routes}}" wx:key="id" data-id="{{item.id}}" bindtap="goRoute">
+      <image class="route-cover" src="{{item.coverUrl}}" mode="aspectFill" lazy-load />
+      <view class="route-info">
+        <text class="route-title line-1">{{item.title}}</text>
+        <text class="route-desc line-2">{{item.intro}}</text>
+        <view class="route-meta">
+          <text class="route-days">{{item.matchScore}}% 匹配 · {{item.days}}天 · {{item.spotCount}} 个景点</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 旅行笔记 -->
+  <view class="section">
+    <view class="section-head">
+      <text class="section-title">旅行笔记</text>
+      <text class="section-more" bindtap="goNoteList">更多 ›</text>
+    </view>
+    <view class="note-item" wx:for="{{notes}}" wx:key="id" data-id="{{item.id}}" bindtap="goNote">
+      <image class="note-cover" src="{{item.coverUrl}}" mode="aspectFill" lazy-load />
+      <view class="note-info">
+        <text class="note-title line-1">{{item.title}}</text>
+        <text class="note-content line-2">{{item.content}}</text>
+        <view class="note-meta">
+          <text>{{item.nickname}}</text>
+          <text class="note-like">♡ {{item.likeCount}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+</view>

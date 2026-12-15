@@ -1,0 +1,48 @@
+<view class="rank-page">
+  <!-- 头部 -->
+  <view class="rank-hero">
+    <view class="hero-title">{{label}}</view>
+    <view class="hero-sub">基于真实浏览、收藏、打卡与点评数据实时统计</view>
+  </view>
+
+  <!-- 榜单切换 -->
+  <view class="tabs card">
+    <view
+      class="tab {{type === item.type ? 'active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="type"
+      data-type="{{item.type}}"
+      bindtap="onTabTap"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="list">
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+
+    <block wx:elif="{{list.length}}">
+      <view
+        class="rank-row card {{item.rank <= 3 ? 'top' : ''}}"
+        wx:for="{{list}}"
+        wx:key="spotId"
+        data-id="{{item.spotId}}"
+        bindtap="goSpot"
+      >
+        <view class="rank-no r{{item.rank}}">{{item.rank}}</view>
+        <image class="cover" src="{{item.coverUrl}}" mode="aspectFill" lazy-load />
+        <view class="info">
+          <view class="name-row">
+            <text class="name line-1">{{item.name}}</text>
+            <text wx:if="{{item.level}}" class="level-badge">{{item.level}}</text>
+          </view>
+          <text class="city">{{item.cityName}}{{item.ticket > 0 ? ' · ¥' + item.ticket : ' · 免费'}}</text>
+          <view class="metric">
+            <text class="metric-value">{{item.metricValue}}</text>
+            <text class="metric-unit">{{unit}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <empty wx:else text="榜单暂无数据" tip="先去浏览、收藏或打卡景点吧"></empty>
+  </view>
+</view>

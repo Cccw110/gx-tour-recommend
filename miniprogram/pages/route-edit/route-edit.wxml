@@ -1,0 +1,104 @@
+<view class="page-wrap edit">
+  <!-- 基本信息 -->
+  <view class="card form">
+    <view class="field">
+      <text class="label">行程标题<text class="req">*</text></text>
+      <input
+        class="input"
+        value="{{title}}"
+        placeholder="给行程起个名字"
+        maxlength="40"
+        bindinput="onTitleInput"
+      />
+    </view>
+    <view class="field">
+      <text class="label">行程简介</text>
+      <textarea
+        class="textarea"
+        value="{{intro}}"
+        placeholder="简单描述一下这次行程"
+        maxlength="200"
+        bindinput="onIntroInput"
+      />
+    </view>
+  </view>
+
+  <!-- 已选景点 -->
+  <view class="section-head">
+    <text class="section-title">已选景点（{{selected.length}}）</text>
+  </view>
+
+  <view wx:if="{{selected.length}}" class="card sel-list">
+    <view class="sel-item" wx:for="{{selected}}" wx:key="spotId">
+      <image class="sel-cover" src="{{item.spotCover}}" mode="aspectFill" lazy-load />
+      <view class="sel-info">
+        <view class="sel-title-row">
+          <text class="sel-name line-1">{{item.spotName}}</text>
+          <text wx:if="{{item.spotLevel}}" class="level-badge">{{item.spotLevel}}</text>
+        </view>
+        <text class="text-light">{{item.cityName}}</text>
+
+        <view class="sel-ops">
+          <view class="stepper">
+            <view class="step-btn" data-index="{{index}}" data-delta="-1" bindtap="changeDay">−</view>
+            <text class="step-day">第 {{item.dayIndex}} 天</text>
+            <view class="step-btn" data-index="{{index}}" data-delta="1" bindtap="changeDay">＋</view>
+          </view>
+          <text class="sel-del" data-index="{{index}}" bindtap="removeSpot">删除</text>
+        </view>
+
+        <input
+          class="sel-note"
+          value="{{item.note}}"
+          placeholder="备注（可选，如：建议游玩 2 小时）"
+          maxlength="60"
+          data-index="{{index}}"
+          bindinput="onNoteInput"
+        />
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="card pad-empty">
+    <empty text="还没有选择景点" tip="点击下方「添加景点」从景点库挑选"></empty>
+  </view>
+
+  <!-- 添加景点 -->
+  <view class="add-btn btn btn-plain" bindtap="openPicker">
+    {{showPicker ? '收起景点库' : '＋ 添加景点'}}
+  </view>
+
+  <view wx:if="{{showPicker}}" class="card picker">
+    <input
+      class="picker-search"
+      value="{{pickerKw}}"
+      placeholder="搜索景点名称或城市"
+      bindinput="onPickerKwInput"
+    />
+    <view wx:if="{{spotsLoading}}" class="loading">加载中…</view>
+    <scroll-view wx:else class="picker-list" scroll-y>
+      <view
+        class="pick-item {{item.selected ? 'is-selected' : ''}}"
+        wx:for="{{candidates}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="toggleSpot"
+      >
+        <image class="pick-cover" src="{{item.coverUrl}}" mode="aspectFill" lazy-load />
+        <view class="pick-info">
+          <text class="pick-name line-1">{{item.name}}</text>
+          <text class="text-light">{{item.cityName}}</text>
+        </view>
+        <text class="pick-mark">{{item.selected ? '已选 ✓' : '＋'}}</text>
+      </view>
+      <view wx:if="{{!candidates.length}}" class="loading">没有匹配的景点</view>
+    </scroll-view>
+  </view>
+
+  <!-- 保存 -->
+  <view class="save-bar">
+    <view class="btn btn-primary save-btn" bindtap="onSave">
+      {{saving ? '保存中…' : (id ? '保存修改' : '创建行程')}}
+    </view>
+  </view>
+</view>

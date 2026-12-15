@@ -1,0 +1,29 @@
+<view class="route-list-page">
+  <view class="rl-hero">
+    <text class="rl-title">广西线路推荐</text>
+    <text class="rl-sub">按你的偏好智能排序，挑一条适合的线路出发</text>
+    <view class="rl-action" bindtap="goRecommend">填写偏好，智能推荐 ›</view>
+  </view>
+
+  <view class="page-wrap">
+    <view class="route-card card" wx:for="{{routes}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="rc-badge">{{item.matchScore}}% 匹配</view>
+      <image class="rc-cover" src="{{item.coverUrl}}" mode="aspectFill" lazy-load />
+      <view class="rc-info">
+        <text class="rc-title line-1">{{item.title}}</text>
+        <text class="rc-reason line-1">{{item.recommendReason}}</text>
+        <text class="rc-intro line-2">{{item.intro}}</text>
+        <view class="rc-meta">
+          <text class="rc-days">{{item.days}} 天 · {{item.spotCount}} 个景点</text>
+          <text wx:if="{{item.budgetText}}" class="rc-budget">人均 ¥{{item.budgetText}}</text>
+        </view>
+        <view wx:if="{{item.tags.length}}" class="rc-tags">
+          <text class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+        </view>
+      </view>
+    </view>
+
+    <empty wx:if="{{inited && !loading && !routes.length}}" text="暂无推荐线路" tip="先填写偏好试试"></empty>
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+  </view>
+</view>

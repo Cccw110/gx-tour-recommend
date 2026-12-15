@@ -1,0 +1,153 @@
+.order-page {
+  padding-bottom: 30rpx;
+}
+
+.tabs {
+  display: flex;
+  background: #fff;
+  padding: 0 16rpx;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  box-shadow: 0 4rpx 14rpx rgba(15, 123, 108, 0.05);
+}
+
+.tab {
+  flex: 1;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: var(--text-sub);
+  position: relative;
+}
+
+.tab.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: 12rpx;
+  width: 44rpx;
+  height: 6rpx;
+  border-radius: 6rpx;
+  background: var(--primary);
+}
+
+.order-card {
+  padding: 24rpx;
+  margin-bottom: 22rpx;
+}
+
+.order-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 18rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.order-no {
+  font-size: 23rpx;
+  color: var(--text-light);
+}
+
+.status-badge {
+  font-size: 23rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+}
+
+.status-badge.s0 {
+  color: #0f7b6c;
+  background: #e6f3f0;
+}
+
+.status-badge.s1 {
+  color: #6b7b86;
+  background: #f1f4f5;
+}
+
+.status-badge.s2 {
+  color: #ff7a45;
+  background: #fff1ea;
+}
+
+.order-body {
+  display: flex;
+  padding: 20rpx 0;
+}
+
+.cover {
+  width: 180rpx;
+  height: 140rpx;
+  border-radius: 14rpx;
+  background: #eef2f1;
+  flex-shrink: 0;
+}
+
+.info {
+  flex: 1;
+  margin-left: 20rpx;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.spot-name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.meta {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: var(--text-sub);
+}
+
+.order-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16rpx;
+  border-top: 1rpx dashed var(--line);
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-name {
+  font-size: 25rpx;
+  color: var(--text-main);
+}
+
+.contact-phone {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: var(--text-light);
+}
+
+.total {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18rpx;
+}
+
+.actions .btn {
+  width: 190rpx;
+  height: 64rpx;
+  font-size: 25rpx;
+  margin-left: 16rpx;
+}

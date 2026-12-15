@@ -1,0 +1,75 @@
+.timeline {
+  padding-left: 12rpx;
+}
+
+.tl-item {
+  position: relative;
+  padding-left: 40rpx;
+  padding-bottom: 24rpx;
+  border-left: 2rpx solid var(--line);
+}
+
+.tl-item:last-child {
+  border-left-color: transparent;
+  padding-bottom: 0;
+}
+
+.tl-dot {
+  position: absolute;
+  left: -10rpx;
+  top: 24rpx;
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 6rpx #ffece4;
+}
+
+.tl-card {
+  display: flex;
+  padding: 20rpx;
+}
+
+.thumb {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 16rpx;
+  background: #eef2f1;
+  flex-shrink: 0;
+}
+
+.tl-info {
+  flex: 1;
+  margin-left: 20rpx;
+  overflow: hidden;
+}
+
+.name-row {
+  display: flex;
+  align-items: center;
+}
+
+.name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-main);
+  max-width: 320rpx;
+}
+
+.name-row .level-badge {
+  margin-left: 14rpx;
+  flex-shrink: 0;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+}
+
+.note {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: var(--text-sub);
+  line-height: 1.5;
+}

@@ -1,0 +1,94 @@
+<view class="page-wrap note-edit">
+  <view class="card form">
+    <view class="field">
+      <view class="label">标题 <text class="req">*</text></view>
+      <input
+        class="input"
+        maxlength="64"
+        placeholder="给你的游记起个标题"
+        placeholder-class="ph"
+        value="{{title}}"
+        bindinput="onTitleInput"
+      />
+    </view>
+
+    <view class="field">
+      <view class="label">正文</view>
+      <textarea
+        class="textarea"
+        maxlength="2000"
+        placeholder="记录这次广西之旅的所见所感..."
+        placeholder-class="ph"
+        value="{{content}}"
+        bindinput="onContentInput"
+      />
+    </view>
+
+    <view class="field">
+      <view class="label">关联景点</view>
+      <view wx:if="{{spotName}}" class="spot-chosen">
+        <text class="spot-name line-1">📍 {{spotName}}</text>
+        <text class="spot-clear" bindtap="clearSpot">取消关联</text>
+      </view>
+      <view wx:else class="spot-pick" bindtap="openPicker">+ 选择关联景点</view>
+    </view>
+
+    <view class="field">
+      <view class="label">配图链接（最多 3 条）</view>
+      <view wx:for="{{images}}" wx:key="key" class="img-row">
+        <input
+          class="input img-input"
+          placeholder="粘贴图片链接（可留空）"
+          placeholder-class="ph"
+          value="{{item.url}}"
+          data-index="{{index}}"
+          bindinput="onImageInput"
+        />
+        <view class="img-del" data-index="{{index}}" bindtap="removeImage">删除</view>
+      </view>
+      <view wx:if="{{images.length < 3}}" class="img-add" bindtap="addImage">+ 添加一条</view>
+    </view>
+  </view>
+
+  <view class="btn btn-primary submit {{submitting ? 'disabled' : ''}}" bindtap="submit">
+    {{submitting ? '发布中...' : '发布游记'}}
+  </view>
+</view>
+
+<!-- 景点选择面板 -->
+<view wx:if="{{showPicker}}" class="mask" bindtap="closePicker">
+  <view class="picker" catchtap="noop">
+    <view class="picker-head">
+      <text class="picker-title">选择关联景点</text>
+      <text class="picker-close" bindtap="closePicker">关闭</text>
+    </view>
+    <input
+      class="input picker-search"
+      placeholder="搜索景点名称 / 城市"
+      placeholder-class="ph"
+      value="{{keyword}}"
+      bindinput="onKeywordInput"
+    />
+    <scroll-view class="picker-body" scroll-y>
+      <view wx:if="{{loadingSpots}}" class="loading">加载中...</view>
+      <view
+        wx:for="{{filtered}}"
+        wx:key="id"
+        class="spot-item"
+        data-id="{{item.id}}"
+        bindtap="chooseSpot"
+        hover-class="card-hover"
+      >
+        <image wx:if="{{item.coverUrl}}" class="spot-thumb" src="{{item.coverUrl}}" mode="aspectFill" />
+        <view class="spot-info">
+          <view class="spot-title-row">
+            <text class="spot-title line-1">{{item.name}}</text>
+            <text wx:if="{{item.level}}" class="level-badge">{{item.level}}</text>
+          </view>
+          <text class="text-light">{{item.cityName}}</text>
+        </view>
+      </view>
+      <view wx:if="{{!loadingSpots && !filtered.length}}" class="loading">没有匹配的景点</view>
+    </scroll-view>
+  </view>
+</view>

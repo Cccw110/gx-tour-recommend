@@ -1,0 +1,18 @@
+<view class="page-wrap">
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+
+  <block wx:elif="{{list.length}}">
+    <view class="fav-item" wx:for="{{list}}" wx:key="id">
+      <spot-card spot="{{item}}" mode="list"></spot-card>
+      <view class="remove-btn" data-id="{{item.id}}" catchtap="removeFavorite">取消收藏</view>
+    </view>
+  </block>
+
+  <empty
+    wx:else
+    text="还没有收藏景点"
+    tip="浏览景点时点击「♡」即可收藏"
+    action="去探索"
+    bindaction="goExplore"
+  ></empty>
+</view>

@@ -1,0 +1,29 @@
+<view class="detail-page">
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+
+  <block wx:elif="{{notice}}">
+    <view class="article card">
+      <view class="head">
+        <text class="type-tag {{notice.typeClass}}">{{notice.typeText}}</text>
+        <text wx:if="{{notice.level === 2}}" class="important">重要</text>
+      </view>
+      <text class="title">{{notice.title}}</text>
+      <view class="meta">
+        <text>{{notice.publishText}}</text>
+        <text wx:if="{{notice.cityName}}">· {{notice.cityName}}</text>
+      </view>
+
+      <view class="divider"></view>
+      <view class="content">{{notice.content}}</view>
+
+      <view wx:if="{{notice.spotId}}" class="spot-link" bindtap="goSpot">
+        <text class="spot-link-label">关联景点</text>
+        <text class="spot-link-name">{{notice.spotName}} ›</text>
+      </view>
+    </view>
+
+    <view class="back-btn" bindtap="goNoticeList">查看全部公告</view>
+  </block>
+
+  <view wx:else class="loading">公告不存在或已下架</view>
+</view>

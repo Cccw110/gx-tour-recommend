@@ -1,0 +1,55 @@
+<view class="order-page">
+  <!-- 状态筛选 -->
+  <view class="tabs">
+    <view
+      class="tab {{status === item.value ? 'active' : ''}}"
+      wx:for="{{statusTabs}}"
+      wx:key="value"
+      data-value="{{item.value}}"
+      bindtap="onTabTap"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="page-wrap">
+    <view wx:if="{{loading}}" class="loading">加载中…</view>
+
+    <block wx:elif="{{list.length}}">
+      <view class="order-card card" wx:for="{{list}}" wx:key="id">
+        <view class="order-head">
+          <text class="order-no">订单号 {{item.id}}</text>
+          <text class="status-badge {{item.statusClass}}">{{item.statusText}}</text>
+        </view>
+
+        <view class="order-body" data-id="{{item.spotId}}" bindtap="goSpot">
+          <image class="cover" src="{{item.coverUrl}}" mode="aspectFill" lazy-load />
+          <view class="info">
+            <text class="spot-name line-1">{{item.spotName}}</text>
+            <text class="meta">{{item.cityName}} · {{item.spotAddress}}</text>
+            <text class="meta">游玩日期：{{item.visitText}} · {{item.quantity}} 张</text>
+          </view>
+        </view>
+
+        <view class="order-foot">
+          <view class="contact">
+            <text class="contact-name">{{item.contactName}}</text>
+            <text class="contact-phone">{{item.contactPhone}}</text>
+          </view>
+          <text class="total">合计 ¥{{item.totalPrice}}</text>
+        </view>
+
+        <view wx:if="{{item.status === 0}}" class="actions">
+          <view class="btn btn-ghost small" data-id="{{item.id}}" bindtap="cancelOrder">取消预约</view>
+          <view class="btn btn-primary small" data-id="{{item.id}}" bindtap="useOrder">模拟核销</view>
+        </view>
+      </view>
+    </block>
+
+    <empty
+      wx:else
+      text="暂无门票订单"
+      tip="在景点详情页点击「预约」即可下单"
+      action="去探索"
+      bindaction="goExplore"
+    ></empty>
+  </view>
+</view>

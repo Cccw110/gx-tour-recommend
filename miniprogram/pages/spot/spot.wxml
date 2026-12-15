@@ -1,0 +1,169 @@
+<view class="spot-page" wx:if="{{spot}}">
+  <!-- 图集 -->
+  <swiper class="gallery" indicator-dots indicator-active-color="#0f7b6c" circular>
+    <swiper-item wx:for="{{images}}" wx:key="*this">
+      <image class="gallery-img" src="{{item}}" mode="aspectFill" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 基础信息 -->
+  <view class="panel">
+    <view class="title-row">
+      <text class="spot-name">{{spot.name}}</text>
+      <text wx:if="{{spot.level}}" class="level-badge">{{spot.level}}</text>
+    </view>
+    <view class="tag-row">
+      <text wx:for="{{tags}}" wx:key="*this" class="tag">{{item}}</text>
+    </view>
+    <view class="stat-row">
+      <text class="stat">浏览 {{spot.views}}</text>
+      <text class="stat">收藏 {{spot.favoriteCount}}</text>
+      <text class="stat">打卡 {{spot.checkinCount || 0}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="kv"><text class="kv-label">所在地</text><text class="kv-value">{{spot.cityName}} · {{spot.address}}</text></view>
+    <view class="kv"><text class="kv-label">最佳季节</text><text class="kv-value">{{spot.bestSeason}}</text></view>
+    <view class="kv"><text class="kv-label">开放时间</text><text class="kv-value">{{spot.openTime}}</text></view>
+    <view class="kv ticket-row">
+      <text class="kv-label">门票</text>
+      <text class="kv-value ticket">{{spot.ticket > 0 ? '¥' + spot.ticket : '免费'}}</text>
+      <view class="ticket-btn" bindtap="goTicket">{{spot.ticket > 0 ? '立即预约' : '免费预约'}}</view>
+    </view>
+  </view>
+
+  <!-- 简介 -->
+  <view class="panel">
+    <view class="section-title">景点简介</view>
+    <view class="intro">{{spot.intro}}</view>
+  </view>
+
+  <!-- 交通 -->
+  <view class="panel">
+    <view class="section-title">交通指引</view>
+    <view class="intro">{{spot.traffic || '暂无交通信息'}}</view>
+  </view>
+
+  <!-- 位置 -->
+  <view class="panel">
+    <view class="section-head">
+      <text class="section-title">位置导航</text>
+      <text class="section-more" bindtap="openLocation">打开地图 ›</text>
+    </view>
+    <map
+      wx:if="{{marker.length}}"
+      class="mini-map"
+      latitude="{{marker[0].latitude}}"
+      longitude="{{marker[0].longitude}}"
+      scale="13"
+      markers="{{marker}}"
+    ></map>
+  </view>
+
+  <!-- 旅行笔记 -->
+  <view class="panel">
+    <view class="section-head">
+      <text class="section-title">相关游记</text>
+    </view>
+    <block wx:if="{{notes.length}}">
+      <view class="note-row" wx:for="{{notes}}" wx:key="id" data-id="{{item.id}}" bindtap="goNote">
+        <image class="note-thumb" src="{{item.coverUrl}}" mode="aspectFill" lazy-load />
+        <view class="note-body">
+          <text class="note-title line-1">{{item.title}}</text>
+          <text class="note-meta">{{item.nickname}} · ♡ {{item.likeCount}}</text>
+        </view>
+      </view>
+    </block>
+    <empty wx:else text="还没有相关游记" tip="到「行程」发布你的第一篇游记吧"></empty>
+  </view>
+
+  <!-- 评论 -->
+  <view class="panel">
+    <view class="section-head">
+      <text class="section-title">游客点评（{{comments.length}}）</text>
+      <text class="section-more" bindtap="openCommentBox">写点评 ›</text>
+    </view>
+    <block wx:if="{{comments.length}}">
+      <view class="comment" wx:for="{{comments}}" wx:key="id">
+        <image class="avatar" src="{{item.avatar || '/images/tab-mine.png'}}" mode="aspectFill" />
+        <view class="comment-body">
+          <view class="comment-head">
+            <text class="nickname">{{item.nickname}}</text>
+            <text class="stars">{{item.rating}}星</text>
+          </view>
+          <view class="comment-content">{{item.content}}</view>
+          <view class="comment-foot">
+            <text class="comment-time">{{item.timeText}}</text>
+            <view class="like-btn {{item.liked ? 'liked' : ''}}" data-id="{{item.id}}" bindtap="likeComment">
+              ♡ {{item.likeCount || 0}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+    <empty wx:else text="暂无点评" tip="成为第一个点评的人吧"></empty>
+  </view>
+
+  <!-- 周边推荐 -->
+  <view class="panel" wx:if="{{spot.nearby.length}}">
+    <view class="section-title">同城推荐</view>
+    <view class="nearby-list">
+      <spot-card wx:for="{{spot.nearby}}" wx:key="id" spot="{{item}}"></spot-card>
+    </view>
+  </view>
+
+  <view style="height: 140rpx;"></view>
+
+  <!-- AI 导游浮动入口 -->
+  <view class="ai-float" bindtap="goAiGuide">
+    <text class="ai-float-icon">AI</text>
+    <text class="ai-float-text">导游</text>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar">
+    <view class="action {{favorited ? 'active' : ''}}" bindtap="toggleFavorite">
+      <text class="action-icon">{{favorited ? '♥' : '♡'}}</text>
+      <text class="action-text">{{favorited ? '已收藏' : '收藏'}}</text>
+    </view>
+    <view class="action {{checkedIn ? 'active-checkin' : ''}}" bindtap="toggleCheckin">
+      <text class="action-icon">{{checkedIn ? '✓' : '○'}}</text>
+      <text class="action-text">{{checkedIn ? '已打卡' : '打卡'}}</text>
+    </view>
+    <view class="action" bindtap="goTicket">
+      <text class="action-icon">▤</text>
+      <text class="action-text">预约</text>
+    </view>
+    <view class="action-primary" bindtap="openLocation">导航前往</view>
+  </view>
+
+  <!-- 评论弹层 -->
+  <view wx:if="{{showCommentBox}}" class="mask" bindtap="closeCommentBox"></view>
+  <view wx:if="{{showCommentBox}}" class="comment-pop">
+    <view class="pop-title">发布点评</view>
+    <view class="rating-row">
+      <text class="rating-label">评分</text>
+      <view class="stars-input">
+        <text
+          wx:for="{{[1,2,3,4,5]}}"
+          wx:key="*this"
+          class="star {{commentRating >= item ? 'on' : ''}}"
+          data-value="{{item}}"
+          bindtap="setRating"
+        >★</text>
+      </view>
+    </view>
+    <textarea
+      class="comment-textarea"
+      placeholder="分享你的游览体验…"
+      maxlength="500"
+      value="{{commentContent}}"
+      bindinput="onCommentInput"
+    ></textarea>
+    <view class="pop-btns">
+      <view class="btn btn-ghost" bindtap="closeCommentBox">取消</view>
+      <view class="btn btn-primary" bindtap="submitComment">{{submitting ? '提交中…' : '发布'}}</view>
+    </view>
+  </view>
+</view>
+
+<view wx:else class="loading">加载中…</view>

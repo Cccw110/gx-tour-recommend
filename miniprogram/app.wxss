@@ -1,0 +1,171 @@
+/* ============ 云游广西 · 全局样式 ============ */
+page {
+  --primary: #0f7b6c;
+  --primary-light: #e6f3f0;
+  --primary-dark: #0a5c51;
+  --accent: #ff7a45;
+  --text-main: #1f2d2b;
+  --text-sub: #6b7b86;
+  --text-light: #9aa8b2;
+  --bg: #f2f6f5;
+  --card: #ffffff;
+  --line: #eef2f1;
+
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 28rpx;
+}
+
+view,
+text,
+image,
+scroll-view,
+navigator {
+  box-sizing: border-box;
+}
+
+/* 通用容器 */
+.page-wrap {
+  padding: 24rpx 24rpx 40rpx;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20rpx;
+  box-shadow: 0 6rpx 20rpx rgba(15, 123, 108, 0.06);
+}
+
+/* 区块标题 */
+.section {
+  margin-top: 36rpx;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-main);
+  position: relative;
+  padding-left: 22rpx;
+}
+
+.section-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8rpx;
+  height: 30rpx;
+  border-radius: 6rpx;
+  background: linear-gradient(180deg, var(--primary), var(--accent));
+}
+
+.section-more {
+  font-size: 24rpx;
+  color: var(--text-light);
+}
+
+/* 标签 */
+.tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  background: var(--primary-light);
+  color: var(--primary);
+  margin-right: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.tag-accent {
+  background: #fff1ea;
+  color: var(--accent);
+}
+
+.level-badge {
+  display: inline-block;
+  padding: 2rpx 14rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #ffb020, #ff7a45);
+}
+
+/* 按钮 */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 84rpx;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #17998a);
+  color: #fff;
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, #ff9a6b, var(--accent));
+  color: #fff;
+}
+
+.btn-plain {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.btn-ghost {
+  border: 1rpx solid var(--line);
+  background: #fff;
+  color: var(--text-sub);
+}
+
+/* 文本 */
+.line-1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.text-sub {
+  color: var(--text-sub);
+  font-size: 24rpx;
+}
+
+.text-light {
+  color: var(--text-light);
+  font-size: 22rpx;
+}
+
+/* 加载态 */
+.loading {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 24rpx;
+  padding: 30rpx 0;
+}
+
+.divider {
+  height: 1rpx;
+  background: var(--line);
+  margin: 20rpx 0;
+}

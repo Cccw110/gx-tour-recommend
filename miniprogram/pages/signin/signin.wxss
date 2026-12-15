@@ -1,0 +1,175 @@
+.signin-page {
+  padding: 24rpx 24rpx 40rpx;
+}
+
+.points-card {
+  padding: 40rpx 32rpx 34rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(140deg, #0f7b6c, #17998a 60%, #1aa38d);
+  color: #fff;
+  box-shadow: 0 12rpx 30rpx rgba(15, 123, 108, 0.22);
+}
+
+.points-label {
+  font-size: 25rpx;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.points-num {
+  margin-top: 8rpx;
+  font-size: 76rpx;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.points-tip {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.sign-btn {
+  margin-top: 30rpx;
+  height: 84rpx;
+  border-radius: 16rpx;
+  background: #fff;
+  color: var(--primary);
+  font-size: 30rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sign-btn.done {
+  background: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.stat-row {
+  display: flex;
+  margin-top: 22rpx;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26rpx 0;
+  margin-right: 18rpx;
+}
+
+.stat-item:last-child {
+  margin-right: 0;
+}
+
+.stat-num {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.stat-label {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: var(--text-sub);
+}
+
+.calendar-card {
+  margin-top: 22rpx;
+  padding: 28rpx 24rpx;
+}
+
+.calendar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.calendar-title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.calendar-month {
+  font-size: 24rpx;
+  color: var(--text-light);
+}
+
+.week-row {
+  display: flex;
+}
+
+.week-cell {
+  flex: 1;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--text-light);
+  padding-bottom: 12rpx;
+}
+
+.day-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.day-cell {
+  width: 14.285%;
+  height: 84rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.day-num {
+  font-size: 25rpx;
+  color: var(--text-main);
+}
+
+.day-cell.signed .day-num {
+  color: #fff;
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0f7b6c, #17998a);
+}
+
+.day-cell.today .day-num {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.day-cell.signed.today .day-num {
+  color: #fff;
+}
+
+.day-dot {
+  display: none;
+}
+
+.rule-card {
+  margin-top: 22rpx;
+  padding: 26rpx 28rpx;
+  background: #fff8f4;
+  border-radius: 18rpx;
+}
+
+.rule-title {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.rule-line {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #8a7b74;
+  line-height: 1.6;
+}

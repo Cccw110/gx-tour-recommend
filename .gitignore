@@ -1,0 +1,31 @@
+# ---- 依赖与构建产物 ----
+node_modules/
+dist/
+dist-ssr/
+target/
+*.class
+*.jar
+
+# ---- 日志与临时文件 ----
+*.log
+logs/
+.screenshots/
+debug.log
+
+# ---- IDE / 编辑器 ----
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# ---- 操作系统 ----
+.DS_Store
+Thumbs.db
+
+# ---- 本地敏感配置（数据库账号等） ----
+application-local.yml
+**/application-local.yml
+
+# ---- 微信开发者工具本地私有配置 ----
+miniprogram/project.private.config.json

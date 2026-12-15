@@ -1,0 +1,67 @@
+<view class="chat-page">
+  <!-- 导游信息 -->
+  <view class="guide-head">
+    <view class="guide-avatar">AI</view>
+    <view class="guide-info">
+      <text class="guide-name">{{spotName ? spotName + ' · AI 导游' : '云游广西 · AI 导游'}}</text>
+      <text class="guide-tip">{{welcomeTip}}</text>
+    </view>
+    <view class="online-dot"></view>
+  </view>
+
+  <!-- 对话区 -->
+  <scroll-view
+    class="chat-body"
+    scroll-y
+    scroll-into-view="{{scrollInto}}"
+    scroll-with-animation
+  >
+    <view
+      wx:for="{{messages}}"
+      wx:key="id"
+      id="msg-{{item.id}}"
+      class="msg-row {{item.role === 'user' ? 'user' : 'guide'}}"
+    >
+      <view wx:if="{{item.role === 'guide'}}" class="bubble-avatar">AI</view>
+      <view class="bubble {{item.role}}">
+        <text user-select>{{item.text}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{sending}}" class="msg-row guide">
+      <view class="bubble-avatar">AI</view>
+      <view class="bubble guide typing">
+        <text>正在输入</text>
+        <text class="typing-dot">···</text>
+      </view>
+    </view>
+
+    <view class="chat-bottom-space"></view>
+  </scroll-view>
+
+  <!-- 推荐追问 -->
+  <scroll-view wx:if="{{suggestions.length}}" class="suggest-bar" scroll-x>
+    <view
+      class="chip"
+      wx:for="{{suggestions}}"
+      wx:key="*this"
+      data-text="{{item}}"
+      bindtap="onSuggestion"
+    >{{item}}</view>
+  </scroll-view>
+
+  <!-- 输入栏 -->
+  <view class="input-bar">
+    <input
+      class="chat-input"
+      value="{{inputValue}}"
+      placeholder="问我门票、交通、玩法…"
+      placeholder-class="chat-placeholder"
+      maxlength="100"
+      confirm-type="send"
+      bindinput="onInput"
+      bindconfirm="send"
+    />
+    <view class="send-btn {{inputValue ? '' : 'disabled'}}" bindtap="send">发送</view>
+  </view>
+</view>

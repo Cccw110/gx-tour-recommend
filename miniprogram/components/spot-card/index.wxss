@@ -1,0 +1,107 @@
+.spot-card {
+  display: flex;
+  padding: 20rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 6rpx 20rpx rgba(15, 123, 108, 0.06);
+}
+
+.card-hover {
+  opacity: 0.9;
+}
+
+.spot-card.is-grid {
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.cover {
+  width: 220rpx;
+  height: 160rpx;
+  border-radius: 14rpx;
+  flex-shrink: 0;
+  background: #e8efee;
+}
+
+.is-grid .cover {
+  width: 100%;
+  height: 240rpx;
+  border-radius: 0;
+}
+
+.info {
+  flex: 1;
+  margin-left: 20rpx;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.is-grid .info {
+  margin-left: 0;
+  padding: 18rpx 20rpx 22rpx;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+}
+
+.name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1f2d2b;
+  flex: 1;
+  margin-right: 10rpx;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #6b7b86;
+}
+
+.meta-row .dot {
+  margin: 0 8rpx;
+}
+
+.season {
+  flex: 1;
+}
+
+.tag-row {
+  margin-top: 12rpx;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  background: #e6f3f0;
+  color: #0f7b6c;
+  margin-right: 10rpx;
+}
+
+.bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 14rpx;
+}
+
+.ticket {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #ff7a45;
+}
+
+.stat {
+  font-size: 22rpx;
+  color: #9aa8b2;
+}

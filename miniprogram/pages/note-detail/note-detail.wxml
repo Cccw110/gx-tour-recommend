@@ -1,0 +1,43 @@
+<view wx:if="{{loading}}" class="loading">加载中...</view>
+
+<view wx:elif="{{!note}}" class="loading">游记不存在或已删除</view>
+
+<block wx:else>
+  <image wx:if="{{note.cover}}" class="hero" src="{{note.cover}}" mode="aspectFill" />
+
+  <view class="page-wrap detail">
+    <view class="head card">
+      <view class="title">{{note.title}}</view>
+      <view class="author">
+        <image wx:if="{{note.avatar}}" class="avatar" src="{{note.avatar}}" mode="aspectFill" />
+        <view wx:else class="avatar avatar-ph"></view>
+        <text class="nick text-sub">{{note.nickname || '旅行者'}}</text>
+        <text class="time text-light">{{note.timeText}}</text>
+      </view>
+      <view wx:if="{{note.spotName}}" class="spot-line">
+        <text class="tag">📍 {{note.spotName}}</text>
+      </view>
+    </view>
+
+    <view class="content card">
+      <text class="content-text" user-select>{{note.content}}</text>
+    </view>
+
+    <view wx:if="{{imageList.length}}" class="images card">
+      <image
+        wx:for="{{imageList}}"
+        wx:key="*this"
+        class="pic"
+        src="{{item}}"
+        mode="widthFix"
+        data-src="{{item}}"
+        bindtap="previewImage"
+      />
+    </view>
+  </view>
+
+  <view class="action-bar">
+    <view class="like-btn {{liked ? 'on' : ''}}" bindtap="toggleLike">♡ {{likeCount}}</view>
+    <view wx:if="{{canDelete}}" class="del-btn" bindtap="removeNote">删除</view>
+  </view>
+</block>

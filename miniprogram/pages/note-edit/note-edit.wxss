@@ -1,0 +1,218 @@
+.note-edit {
+  padding-bottom: 60rpx;
+}
+
+.form {
+  padding: 30rpx 28rpx;
+}
+
+.field {
+  margin-bottom: 34rpx;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 16rpx;
+}
+
+.label .req {
+  color: var(--accent);
+}
+
+.input {
+  width: 100%;
+  height: 84rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  color: var(--text-main);
+  background: var(--bg);
+  border-radius: 14rpx;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 320rpx;
+  padding: 22rpx 24rpx;
+  font-size: 28rpx;
+  line-height: 44rpx;
+  color: var(--text-main);
+  background: var(--bg);
+  border-radius: 14rpx;
+}
+
+.ph {
+  color: var(--text-light);
+}
+
+/* 景点选择 */
+.spot-pick {
+  height: 84rpx;
+  padding: 0 24rpx;
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  color: var(--primary);
+  background: var(--primary-light);
+  border-radius: 14rpx;
+}
+
+.spot-chosen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 84rpx;
+  padding: 0 24rpx;
+  background: var(--primary-light);
+  border-radius: 14rpx;
+}
+
+.spot-chosen .spot-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 28rpx;
+  color: var(--primary);
+}
+
+.spot-chosen .spot-clear {
+  flex-shrink: 0;
+  margin-left: 20rpx;
+  font-size: 24rpx;
+  color: var(--text-sub);
+}
+
+/* 配图输入 */
+.img-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.img-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.img-del {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  padding: 0 24rpx;
+  height: 84rpx;
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: var(--text-sub);
+  background: #fff;
+  border: 1rpx solid var(--line);
+  border-radius: 14rpx;
+}
+
+.img-add {
+  height: 76rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: var(--primary);
+  border: 1rpx dashed var(--primary);
+  border-radius: 14rpx;
+}
+
+/* 提交 */
+.submit {
+  margin-top: 40rpx;
+}
+
+.submit.disabled {
+  opacity: 0.6;
+}
+
+/* 景点选择面板 */
+.mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: flex-end;
+  z-index: 50;
+}
+
+.picker {
+  width: 100%;
+  max-height: 76vh;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 30rpx 28rpx calc(30rpx + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.picker-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.picker-close {
+  font-size: 26rpx;
+  color: var(--text-sub);
+}
+
+.picker-search {
+  margin-bottom: 16rpx;
+}
+
+.picker-body {
+  flex: 1;
+  max-height: 60vh;
+}
+
+.spot-item {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.spot-thumb {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+  background: var(--line);
+}
+
+.spot-info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+}
+
+.spot-title-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.spot-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-main);
+  max-width: 380rpx;
+  margin-right: 12rpx;
+}

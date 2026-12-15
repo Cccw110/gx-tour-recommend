@@ -1,0 +1,46 @@
+<view class="notice-page">
+  <!-- 类型筛选 -->
+  <view class="tabs">
+    <view
+      class="tab {{type === item.value ? 'active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="value"
+      data-value="{{item.value}}"
+      bindtap="onTabTap"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="page-wrap">
+    <view wx:if="{{total}}" class="result-count">共 {{total}} 条公告</view>
+
+    <view wx:if="{{loading && !list.length}}" class="loading">加载中…</view>
+
+    <block wx:elif="{{list.length}}">
+      <view
+        class="notice-item card"
+        wx:for="{{list}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goDetail"
+      >
+        <view class="notice-head">
+          <text class="type-tag {{item.typeClass}}">{{item.typeText}}</text>
+          <text wx:if="{{item.level === 2}}" class="important">重要</text>
+          <text class="time">{{item.timeText}}</text>
+        </view>
+        <text class="notice-title line-2">{{item.title}}</text>
+        <text class="notice-content line-2">{{item.content}}</text>
+        <view class="notice-foot">
+          <text wx:if="{{item.spotName}}" class="tag">{{item.spotName}}</text>
+          <text wx:if="{{item.cityName && !item.spotName}}" class="tag">{{item.cityName}}</text>
+          <text class="more">查看详情 ›</text>
+        </view>
+      </view>
+    </block>
+
+    <empty wx:elif="{{inited}}" text="暂无公告" tip="切换类型看看其他公告"></empty>
+
+    <view wx:if="{{loading && list.length}}" class="loading">加载中…</view>
+    <view wx:elif="{{list.length && !hasMore}}" class="loading">已经到底啦</view>
+  </view>
+</view>

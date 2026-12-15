@@ -1,0 +1,76 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/explore/explore",
+    "pages/plan/plan",
+    "pages/mine/mine",
+    "pages/spot/spot",
+    "pages/route-list/route-list",
+    "pages/recommend/recommend",
+    "pages/route-detail/route-detail",
+    "pages/route-edit/route-edit",
+    "pages/favorite/favorite",
+    "pages/checkin/checkin",
+    "pages/history/history",
+    "pages/note-list/note-list",
+    "pages/note-detail/note-detail",
+    "pages/note-edit/note-edit",
+    "pages/login/login",
+    "pages/ticket/ticket",
+    "pages/order/order",
+    "pages/rank/rank",
+    "pages/signin/signin",
+    "pages/notice/notice",
+    "pages/notice-detail/notice-detail",
+    "pages/nearby/nearby",
+    "pages/ai-guide/ai-guide"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#0f7b6c",
+    "navigationBarTitleText": "云游广西",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f2f6f5",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#8a9aa5",
+    "selectedColor": "#0f7b6c",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/explore/explore",
+        "text": "探索",
+        "iconPath": "images/tab-explore.png",
+        "selectedIconPath": "images/tab-explore-active.png"
+      },
+      {
+        "pagePath": "pages/plan/plan",
+        "text": "行程",
+        "iconPath": "images/tab-route.png",
+        "selectedIconPath": "images/tab-route-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tab-mine.png",
+        "selectedIconPath": "images/tab-mine-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于计算与附近景点的距离"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation"],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

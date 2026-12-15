@@ -1,0 +1,9 @@
+<view class="empty-wrap">
+  <view class="empty-icon">
+    <view class="circle"></view>
+    <view class="bar"></view>
+  </view>
+  <view class="empty-text">{{text}}</view>
+  <view wx:if="{{tip}}" class="empty-tip">{{tip}}</view>
+  <view wx:if="{{action}}" class="empty-btn" bindtap="onAction">{{action}}</view>
+</view>

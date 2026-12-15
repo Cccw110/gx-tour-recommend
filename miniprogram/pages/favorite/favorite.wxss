@@ -1,0 +1,16 @@
+.fav-item {
+  position: relative;
+  margin-bottom: 24rpx;
+}
+
+.remove-btn {
+  position: absolute;
+  right: 24rpx;
+  bottom: 20rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  color: var(--text-sub);
+  background: #f4f8f7;
+  z-index: 2;
+}

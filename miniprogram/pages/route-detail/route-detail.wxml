@@ -1,0 +1,80 @@
+<view class="detail" wx:if="{{route}}">
+  <!-- 封面 -->
+  <view class="hero">
+    <image class="hero-cover" src="{{route.coverUrl}}" mode="aspectFill" lazy-load />
+    <view class="hero-mask"></view>
+    <view class="hero-text">
+      <text class="hero-title line-2">{{route.title}}</text>
+      <view class="hero-meta">
+        <text>{{route.days}} 天</text>
+        <text class="dot">·</text>
+        <text>{{route.spotCount}} 个景点</text>
+        <text wx:if="{{route.authorName}}" class="dot">·</text>
+        <text wx:if="{{route.authorName}}">by {{route.authorName}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="page-wrap">
+    <!-- 简介 -->
+    <view wx:if="{{route.intro}}" class="card intro">
+      <text class="intro-text">{{route.intro}}</text>
+      <view wx:if="{{route.cityNames.length}}" class="intro-cities">
+        <text class="tag" wx:for="{{route.cityNames}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 我的线路操作 -->
+    <view wx:if="{{mine}}" class="op-row">
+      <view class="btn btn-plain op-btn" bindtap="goEdit">编辑行程</view>
+      <view class="btn btn-ghost op-btn" bindtap="onDelete">删除线路</view>
+    </view>
+
+    <!-- 每日行程 -->
+    <view
+      class="section"
+      wx:for="{{dayPlans}}"
+      wx:key="dayIndex"
+      wx:for-item="day"
+      wx:for-index="dIdx"
+    >
+      <view class="section-head">
+        <text class="section-title">第 {{day.dayIndex}} 天</text>
+        <text class="section-more">{{day.items.length}} 个景点</text>
+      </view>
+      <view class="timeline">
+        <view
+          class="tl-item"
+          wx:for="{{day.items}}"
+          wx:key="id"
+          data-id="{{item.spotId}}"
+          bindtap="goSpot"
+        >
+          <view class="tl-index">{{index + 1}}</view>
+          <view class="tl-card card">
+            <image class="tl-cover" src="{{item.spotCover}}" mode="aspectFill" lazy-load />
+            <view class="tl-info">
+              <view class="tl-title-row">
+                <text class="tl-name line-1">{{item.spotName}}</text>
+                <text wx:if="{{item.spotLevel}}" class="level-badge">{{item.spotLevel}}</text>
+              </view>
+              <text class="text-light">{{item.cityName}}</text>
+              <text wx:if="{{item.note}}" class="tl-note line-2">{{item.note}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <empty wx:if="{{!dayPlans.length}}" text="该线路暂无行程安排"></empty>
+  </view>
+
+  <!-- AI 导游浮动入口 -->
+  <view class="ai-float" bindtap="goAiGuide">
+    <text class="ai-float-icon">AI</text>
+    <text class="ai-float-text">导游</text>
+  </view>
+</view>
+
+<empty wx:elif="{{!loading}}" text="线路不存在" tip="可能已被删除或下架"></empty>
+<view wx:if="{{loading}}" class="loading">加载中…</view>

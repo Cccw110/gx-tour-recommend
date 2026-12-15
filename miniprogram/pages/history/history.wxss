@@ -1,0 +1,65 @@
+.head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.head-count {
+  font-size: 26rpx;
+  color: var(--text-sub);
+}
+
+.clear-btn {
+  width: 180rpx;
+  height: 64rpx;
+  font-size: 26rpx;
+}
+
+.history-item {
+  display: flex;
+  padding: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.thumb {
+  width: 180rpx;
+  height: 140rpx;
+  border-radius: 16rpx;
+  background: #eef2f1;
+  flex-shrink: 0;
+}
+
+.info {
+  flex: 1;
+  margin-left: 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.name-row {
+  display: flex;
+  align-items: center;
+}
+
+.name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-main);
+  max-width: 320rpx;
+}
+
+.name-row .level-badge {
+  margin-left: 14rpx;
+  flex-shrink: 0;
+}
+
+.info .text-sub {
+  margin-top: 12rpx;
+}
+
+.info .text-light {
+  margin-top: 8rpx;
+}

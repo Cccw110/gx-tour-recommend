@@ -1,0 +1,152 @@
+.mine-page {
+  padding: 24rpx 24rpx 40rpx;
+}
+
+/* 用户信息 */
+.profile {
+  display: flex;
+  align-items: center;
+  padding: 36rpx 28rpx;
+  background: linear-gradient(135deg, #0f7b6c, #17998a);
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: #fff;
+  border: 4rpx solid rgba(255, 255, 255, 0.6);
+  flex-shrink: 0;
+}
+
+.profile-info {
+  flex: 1;
+  margin-left: 24rpx;
+  overflow: hidden;
+}
+
+.name-row {
+  display: flex;
+  align-items: center;
+}
+
+.nickname {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #fff;
+  max-width: 320rpx;
+}
+
+.role-badge {
+  margin-left: 16rpx;
+  padding: 2rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  color: #fff;
+  background: rgba(255, 122, 69, 0.9);
+}
+
+.points-badge {
+  margin-left: 16rpx;
+  padding: 2rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.24);
+  flex-shrink: 0;
+}
+
+.profile-info .text-sub {
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 10rpx;
+}
+
+.login-btn {
+  width: 200rpx;
+  height: 68rpx;
+  font-size: 26rpx;
+  background: #fff;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+/* 统计四格 */
+.stat-grid {
+  display: flex;
+  margin-top: 24rpx;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28rpx 0;
+  margin-right: 16rpx;
+}
+
+.stat-item:last-child {
+  margin-right: 0;
+}
+
+.stat-num {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.stat-label {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: var(--text-sub);
+}
+
+/* 功能入口 */
+.menu {
+  margin-top: 24rpx;
+  padding: 8rpx 28rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  height: 108rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  width: 56rpx;
+  font-size: 34rpx;
+  color: var(--primary);
+}
+
+.ai-icon {
+  font-size: 24rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.menu-tip {
+  font-size: 22rpx;
+  color: var(--accent);
+  margin-right: 12rpx;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: var(--text-main);
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: var(--text-light);
+}
+
+.logout {
+  margin-top: 32rpx;
+}

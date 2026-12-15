@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "智能线路推荐",
+  "usingComponents": {
+    "empty": "/components/empty/index"
+  }
+}

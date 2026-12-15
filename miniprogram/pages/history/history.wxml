@@ -1,0 +1,36 @@
+<view class="page-wrap">
+  <view class="head-row">
+    <text class="head-count">共 {{list.length}} 条足迹</text>
+    <view wx:if="{{list.length}}" class="btn btn-ghost clear-btn" bindtap="clearAll">清空足迹</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+
+  <block wx:elif="{{list.length}}">
+    <view
+      class="history-item card"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.spotId}}"
+      bindtap="goSpot"
+    >
+      <image class="thumb" src="{{item.coverUrl}}" mode="aspectFill" lazy-load />
+      <view class="info">
+        <view class="name-row">
+          <text class="name line-1">{{item.spotName}}</text>
+          <text wx:if="{{item.level}}" class="level-badge">{{item.level}}</text>
+        </view>
+        <text class="text-sub">{{item.cityName}}</text>
+        <text class="text-light">最近浏览 · {{item.timeText}}</text>
+      </view>
+    </view>
+  </block>
+
+  <empty
+    wx:else
+    text="还没有浏览足迹"
+    tip="去探索广西的山水美景吧"
+    action="去探索"
+    bindaction="goExplore"
+  ></empty>
+</view>

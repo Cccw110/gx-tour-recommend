@@ -1,0 +1,188 @@
+/* ============================================================
+   广西风景导览系统 · 全局样式与设计变量
+   主色：青绿山水   强调色：暖橙
+   ============================================================ */
+
+:root {
+  --gx-primary: #0f7b6c;
+  --gx-primary-dark: #0a5c51;
+  --gx-primary-light: #e6f4f1;
+  --gx-accent: #ff7a45;
+  --gx-accent-dark: #ef5f24;
+
+  --gx-text: #1f2a2e;
+  --gx-text-sub: #5b6b72;
+  --gx-text-muted: #93a3a9;
+  --gx-bg: #f5f8f7;
+  --gx-surface: #ffffff;
+  --gx-border: #e3ebe9;
+
+  --gx-radius-sm: 8px;
+  --gx-radius: 14px;
+  --gx-radius-lg: 22px;
+  --gx-shadow-sm: 0 2px 8px rgba(15, 123, 108, 0.06);
+  --gx-shadow: 0 8px 24px rgba(15, 123, 108, 0.1);
+  --gx-shadow-lg: 0 18px 44px rgba(15, 123, 108, 0.16);
+
+  --gx-header-height: 68px;
+  --gx-max-width: 1240px;
+
+  --el-color-primary: #0f7b6c;
+  --el-color-primary-light-3: #4a9e93;
+  --el-color-primary-light-5: #87c0b8;
+  --el-color-primary-light-7: #c3e0db;
+  --el-color-primary-light-8: #dceeea;
+  --el-color-primary-light-9: #eef7f5;
+  --el-color-primary-dark-2: #0a5c51;
+  --el-border-radius-base: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: var(--gx-text);
+  background: var(--gx-bg);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.gx-container {
+  width: 100%;
+  max-width: var(--gx-max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------------- 通用区块标题 ---------------- */
+.gx-section {
+  margin: 44px 0;
+}
+
+.gx-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.gx-section-title {
+  position: relative;
+  margin: 0;
+  padding-left: 14px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.gx-section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 22px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--gx-primary), var(--gx-accent));
+}
+
+.gx-section-sub {
+  margin: 4px 0 0;
+  color: var(--gx-text-sub);
+  font-size: 14px;
+}
+
+/* ---------------- 卡片 ---------------- */
+.gx-card {
+  background: var(--gx-surface);
+  border-radius: var(--gx-radius);
+  box-shadow: var(--gx-shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gx-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--gx-shadow);
+}
+
+.gx-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--gx-primary-light);
+  color: var(--gx-primary-dark);
+}
+
+.gx-tag--accent {
+  background: #fff0e9;
+  color: var(--gx-accent-dark);
+}
+
+.gx-muted {
+  color: var(--gx-text-muted);
+}
+
+/* ---------------- 网格 ---------------- */
+.gx-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+}
+
+/* ---------------- 页面进入动画 ---------------- */
+.fade-slide-enter-active {
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.fade-slide-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 900px) {
+  .gx-section {
+    margin: 30px 0;
+  }
+
+  .gx-section-title {
+    font-size: 20px;
+  }
+
+  .gx-grid {
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+
+  .gx-container {
+    padding: 0 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .gx-grid {
+    grid-template-columns: 1fr;
+  }
+}

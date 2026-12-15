@@ -1,0 +1,220 @@
+.edit {
+  padding-bottom: 200rpx;
+}
+
+/* 表单 */
+.form {
+  padding: 8rpx 24rpx;
+}
+
+.field {
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #eef2f1;
+}
+
+.field:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1f2d2b;
+}
+
+.req {
+  color: #ff7a45;
+  margin-left: 6rpx;
+}
+
+.input {
+  margin-top: 16rpx;
+  height: 68rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  background: #f2f6f5;
+  border-radius: 14rpx;
+}
+
+.textarea {
+  margin-top: 16rpx;
+  width: 100%;
+  height: 160rpx;
+  padding: 16rpx 20rpx;
+  font-size: 27rpx;
+  background: #f2f6f5;
+  border-radius: 14rpx;
+  box-sizing: border-box;
+}
+
+/* 已选列表 */
+.sel-list {
+  padding: 8rpx 20rpx;
+}
+
+.sel-item {
+  display: flex;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eef2f1;
+}
+
+.sel-item:last-child {
+  border-bottom: none;
+}
+
+.sel-cover {
+  width: 150rpx;
+  height: 120rpx;
+  border-radius: 14rpx;
+  flex-shrink: 0;
+  background: #e8efee;
+}
+
+.sel-info {
+  flex: 1;
+  margin-left: 18rpx;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sel-title-row {
+  display: flex;
+  align-items: center;
+}
+
+.sel-name {
+  flex: 1;
+  margin-right: 10rpx;
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #1f2d2b;
+}
+
+.sel-ops {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14rpx;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  background: #f2f6f5;
+  border-radius: 999rpx;
+  overflow: hidden;
+}
+
+.step-btn {
+  width: 56rpx;
+  height: 52rpx;
+  text-align: center;
+  line-height: 52rpx;
+  font-size: 30rpx;
+  color: #0f7b6c;
+  background: #e6f3f0;
+}
+
+.step-day {
+  padding: 0 18rpx;
+  font-size: 24rpx;
+  color: #1f2d2b;
+}
+
+.sel-del {
+  font-size: 24rpx;
+  color: #ff7a45;
+  padding: 0 8rpx;
+}
+
+.sel-note {
+  margin-top: 14rpx;
+  height: 60rpx;
+  padding: 0 18rpx;
+  font-size: 24rpx;
+  background: #f7faf9;
+  border-radius: 12rpx;
+}
+
+.pad-empty {
+  padding: 0;
+}
+
+/* 添加按钮 */
+.add-btn {
+  margin-top: 24rpx;
+}
+
+/* 选择面板 */
+.picker {
+  margin-top: 20rpx;
+  padding: 20rpx;
+}
+
+.picker-search {
+  height: 68rpx;
+  padding: 0 22rpx;
+  font-size: 26rpx;
+  background: #f2f6f5;
+  border-radius: 999rpx;
+}
+
+.picker-list {
+  height: 640rpx;
+  margin-top: 16rpx;
+}
+
+.pick-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 8rpx;
+  border-bottom: 1rpx solid #f3f7f6;
+}
+
+.pick-item.is-selected {
+  background: #f2fbf9;
+}
+
+.pick-cover {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+  background: #e8efee;
+}
+
+.pick-info {
+  flex: 1;
+  margin-left: 16rpx;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pick-name {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #1f2d2b;
+}
+
+.pick-mark {
+  margin-left: 12rpx;
+  font-size: 24rpx;
+  color: #0f7b6c;
+  flex-shrink: 0;
+}
+
+.pick-item.is-selected .pick-mark {
+  color: #ff7a45;
+  font-weight: 600;
+}
+
+/* 保存栏 */
+.save-bar {
+  margin-top: 36rpx;
+}
+
+.save-btn {
+  height: 88rpx;
+}

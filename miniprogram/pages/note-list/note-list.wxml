@@ -1,0 +1,47 @@
+<view class="page-wrap note-list">
+  <view class="tabs">
+    <view class="tab {{mine ? '' : 'active'}}" data-mine="{{false}}" bindtap="switchTab">全部</view>
+    <view class="tab {{mine ? 'active' : ''}}" data-mine="{{true}}" bindtap="switchTab">我的</view>
+  </view>
+
+  <view wx:if="{{spotId}}" class="spot-hint">仅显示该景点相关的游记</view>
+
+  <view
+    wx:for="{{list}}"
+    wx:key="id"
+    class="note-card card"
+    data-id="{{item.id}}"
+    bindtap="goDetail"
+    hover-class="card-hover"
+  >
+    <image wx:if="{{item.cover}}" class="cover" src="{{item.cover}}" mode="aspectFill" lazy-load />
+    <view class="body">
+      <view class="title line-1">{{item.title}}</view>
+      <view class="summary line-2">{{item.content}}</view>
+      <view class="meta">
+        <image wx:if="{{item.avatar}}" class="avatar" src="{{item.avatar}}" mode="aspectFill" />
+        <view wx:else class="avatar avatar-ph"></view>
+        <text class="nick line-1">{{item.nickname || '旅行者'}}</text>
+        <text class="time text-light">{{item.timeText}}</text>
+      </view>
+      <view class="stat-row">
+        <text class="stat">♡ {{item.likeCount || 0}}</text>
+        <text class="stat">阅读 {{item.viewsText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <empty
+    wx:if="{{!loading && !list.length}}"
+    text="还没有游记"
+    tip="写下你的广西旅行故事吧"
+    action="发布游记"
+    bindaction="goEdit"
+  />
+
+  <view wx:if="{{!loading && list.length && finished}}" class="loading">没有更多了</view>
+
+  <view class="fab" bindtap="goEdit" hover-class="fab-hover">+</view>
+</view>

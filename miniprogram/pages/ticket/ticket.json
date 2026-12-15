@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "empty": "/components/empty/index"
+  },
+  "navigationBarTitleText": "门票预约"
+}

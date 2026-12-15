@@ -1,0 +1,112 @@
+<view class="mine-page">
+  <!-- 用户信息 -->
+  <view class="profile card">
+    <block wx:if="{{isLogin}}">
+      <image class="avatar" src="{{user.avatar || '/images/tab-mine.png'}}" mode="aspectFill" />
+      <view class="profile-info">
+        <view class="name-row">
+          <text class="nickname line-1">{{user.nickname || user.username}}</text>
+          <text wx:if="{{user.role === 'ADMIN'}}" class="role-badge">管理员</text>
+          <text class="points-badge">积分 {{user.points || 0}}</text>
+        </view>
+        <text class="text-sub">账号：{{user.username}}</text>
+      </view>
+    </block>
+    <block wx:else>
+      <image class="avatar" src="/images/tab-mine.png" mode="aspectFill" />
+      <view class="profile-info">
+        <text class="nickname">未登录</text>
+        <text class="text-sub">登录后可收藏、打卡、记录足迹</text>
+      </view>
+      <view class="btn btn-primary login-btn" bindtap="goLogin">立即登录</view>
+    </block>
+  </view>
+
+  <!-- 统计四格 -->
+  <view wx:if="{{isLogin}}" class="stat-grid">
+    <view class="stat-item card" data-url="/pages/favorite/favorite" bindtap="goPage">
+      <text class="stat-num">{{stats.favorite}}</text>
+      <text class="stat-label">我的收藏</text>
+    </view>
+    <view class="stat-item card" data-url="/pages/checkin/checkin" bindtap="goPage">
+      <text class="stat-num">{{stats.checkin}}</text>
+      <text class="stat-label">我的打卡</text>
+    </view>
+    <view class="stat-item card" data-url="/pages/history/history" bindtap="goPage">
+      <text class="stat-num">{{stats.history}}</text>
+      <text class="stat-label">浏览足迹</text>
+    </view>
+    <view class="stat-item card" data-url="/pages/note-list/note-list?mine=1" bindtap="goPage">
+      <text class="stat-num">{{stats.note}}</text>
+      <text class="stat-label">我的笔记</text>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="menu card">
+    <view class="menu-item" bindtap="goRecommend">
+      <text class="menu-icon ai-icon">荐</text>
+      <text class="menu-text">智能线路推荐</text>
+      <text class="menu-tip">3 步找到适合你的线路</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goAiGuide">
+      <text class="menu-icon ai-icon">AI</text>
+      <text class="menu-text">AI 导游</text>
+      <text class="menu-tip">问门票 · 交通 · 玩法</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" data-url="/pages/favorite/favorite" bindtap="goPage">
+      <text class="menu-icon">♥</text>
+      <text class="menu-text">我的收藏</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" data-url="/pages/checkin/checkin" bindtap="goPage">
+      <text class="menu-icon">✓</text>
+      <text class="menu-text">我的打卡</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" data-url="/pages/history/history" bindtap="goPage">
+      <text class="menu-icon">◷</text>
+      <text class="menu-text">浏览足迹</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" data-url="/pages/note-list/note-list?mine=1" bindtap="goPage">
+      <text class="menu-icon">✎</text>
+      <text class="menu-text">我的笔记</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" data-url="/pages/note-edit/note-edit" bindtap="goPage">
+      <text class="menu-icon">✍</text>
+      <text class="menu-text">发布游记</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" data-url="/pages/order/order" bindtap="goPage">
+      <text class="menu-icon">▤</text>
+      <text class="menu-text">我的订单</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" data-url="/pages/signin/signin" bindtap="goPage">
+      <text class="menu-icon">◎</text>
+      <text class="menu-text">签到有礼</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" data-url="/pages/rank/rank" bindtap="goPage">
+      <text class="menu-icon">▲</text>
+      <text class="menu-text">旅行榜单</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" data-url="/pages/notice/notice" bindtap="goPage">
+      <text class="menu-icon">▥</text>
+      <text class="menu-text">景区公告</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" data-url="/pages/nearby/nearby" bindtap="goPage">
+      <text class="menu-icon">⌖</text>
+      <text class="menu-text">附近景点</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view wx:if="{{isLogin}}" class="btn btn-ghost logout" bindtap="logout">退出登录</view>
+</view>

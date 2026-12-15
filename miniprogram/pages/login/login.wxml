@@ -1,0 +1,73 @@
+<view class="login-page">
+  <!-- 品牌区 -->
+  <view class="brand">
+    <view class="brand-name">云游广西</view>
+    <view class="brand-slogan">指尖上的旅行 · 一次看尽八桂山水</view>
+  </view>
+
+  <!-- 微信一键登录 -->
+  <view class="quick-card card">
+    <view class="btn btn-primary" bindtap="wxLogin">{{logging ? '登录中…' : '微信一键登录'}}</view>
+    <view class="switch-line">
+      <text class="link" data-mode="account" bindtap="switchMode">账号密码登录</text>
+      <text class="switch-split">|</text>
+      <text class="link" data-mode="register" bindtap="switchMode">注册新账号</text>
+    </view>
+  </view>
+
+  <!-- 账号密码表单 -->
+  <view wx:if="{{mode !== 'quick'}}" class="form-card card">
+    <view class="form-title">{{mode === 'register' ? '注册账号' : '账号密码登录'}}</view>
+
+    <view class="field">
+      <text class="field-label">账号</text>
+      <input
+        class="field-input"
+        placeholder="请输入账号"
+        placeholder-class="ph"
+        value="{{username}}"
+        bindinput="onUsernameInput"
+      />
+    </view>
+
+    <view class="field">
+      <text class="field-label">密码</text>
+      <input
+        class="field-input"
+        password
+        placeholder="请输入密码"
+        placeholder-class="ph"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+      />
+    </view>
+
+    <view wx:if="{{mode === 'register'}}" class="field">
+      <text class="field-label">昵称</text>
+      <input
+        class="field-input"
+        placeholder="选填，默认「微信用户」"
+        placeholder-class="ph"
+        value="{{nickname}}"
+        bindinput="onNicknameInput"
+      />
+    </view>
+
+    <view class="btn btn-primary submit" bindtap="submitAccount">
+      {{submitting ? '提交中…' : (mode === 'register' ? '注册并登录' : '登录')}}
+    </view>
+
+    <view wx:if="{{mode === 'account'}}" class="demo-tip">
+      <text class="demo-line">演示账号： demo / 123456</text>
+      <text class="demo-line">管理员： admin / 123456</text>
+      <view class="demo-btns">
+        <text class="demo-btn" data-role="demo" bindtap="fillDemo">填入演示账号</text>
+        <text class="demo-btn" data-role="admin" bindtap="fillDemo">填入管理员</text>
+      </view>
+    </view>
+
+    <view class="back-line">
+      <text class="link" data-mode="quick" bindtap="switchMode">‹ 返回微信登录</text>
+    </view>
+  </view>
+</view>

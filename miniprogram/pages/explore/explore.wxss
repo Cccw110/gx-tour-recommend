@@ -1,0 +1,191 @@
+.explore {
+  padding-bottom: 40rpx;
+}
+
+.top-bar {
+  background: #fff;
+  padding: 20rpx 24rpx 16rpx;
+  border-bottom-left-radius: 28rpx;
+  border-bottom-right-radius: 28rpx;
+  box-shadow: 0 6rpx 20rpx rgba(15, 123, 108, 0.06);
+}
+
+/* 搜索 */
+.search-bar {
+  display: flex;
+  align-items: center;
+}
+
+.search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 72rpx;
+  padding: 0 24rpx;
+  background: #f2f6f5;
+  border-radius: 999rpx;
+}
+
+.search-icon {
+  font-size: 32rpx;
+  color: #0f7b6c;
+  margin-right: 12rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 26rpx;
+  color: #1f2d2b;
+  min-width: 0;
+}
+
+.search-clear {
+  padding: 0 8rpx;
+  font-size: 24rpx;
+  color: #9aa8b2;
+}
+
+.search-btn {
+  margin-left: 18rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  padding: 0 30rpx;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #0f7b6c, #17998a);
+  flex-shrink: 0;
+}
+
+/* 搜索历史 */
+.history-panel {
+  margin-top: 16rpx;
+  padding: 18rpx 20rpx;
+  background: #f7fbfa;
+  border: 1rpx solid #eef2f1;
+  border-radius: 16rpx;
+}
+
+.history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.history-title {
+  font-size: 24rpx;
+  color: #6b7b86;
+}
+
+.history-clear {
+  font-size: 23rpx;
+  color: #9aa8b2;
+}
+
+.history-list {
+  margin-top: 8rpx;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  height: 68rpx;
+  border-bottom: 1rpx solid #eef2f1;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 26rpx;
+  color: #1f2d2b;
+}
+
+.history-del {
+  padding: 0 12rpx;
+  font-size: 22rpx;
+  color: #9aa8b2;
+}
+
+/* 横向筛选 */
+.filter-scroll {
+  margin-top: 18rpx;
+  display: flex;
+  white-space: nowrap;
+}
+
+.filter-item {
+  flex-shrink: 0;
+  padding: 8rpx 26rpx;
+  margin-right: 16rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  color: #6b7b86;
+  background: #f2f6f5;
+}
+
+.filter-item.active {
+  color: #fff;
+  background: linear-gradient(135deg, #0f7b6c, #17998a);
+}
+
+.tag-item.active {
+  background: linear-gradient(135deg, #ff9a6b, #ff7a45);
+}
+
+/* 季节 */
+.season-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 14rpx;
+}
+
+.season-item {
+  padding: 6rpx 22rpx;
+  margin: 0 16rpx 10rpx 0;
+  border-radius: 8rpx;
+  font-size: 23rpx;
+  color: #6b7b86;
+  background: #f2f6f5;
+}
+
+.season-item.active {
+  color: #0f7b6c;
+  background: #e6f3f0;
+  font-weight: 600;
+}
+
+/* 排序 */
+.sort-row {
+  display: flex;
+  align-items: center;
+  margin-top: 6rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx solid #eef2f1;
+}
+
+.sort-item {
+  flex: 1;
+  text-align: center;
+  font-size: 25rpx;
+  color: #6b7b86;
+}
+
+.sort-item.active {
+  color: #0f7b6c;
+  font-weight: 600;
+}
+
+/* 结果 */
+.result-wrap {
+  padding-top: 24rpx;
+}
+
+.result-count {
+  padding: 0 4rpx 16rpx;
+  font-size: 23rpx;
+  color: #9aa8b2;
+}

@@ -1,0 +1,21 @@
+<view class="spot-card {{mode === 'grid' ? 'is-grid' : ''}}" bindtap="goDetail" hover-class="card-hover">
+  <image class="cover" src="{{spot.coverUrl}}" mode="aspectFill" lazy-load />
+  <view class="info">
+    <view class="title-row">
+      <text class="name line-1">{{spot.name}}</text>
+      <text wx:if="{{spot.level}}" class="level-badge">{{spot.level}}</text>
+    </view>
+    <view class="meta-row">
+      <text class="city">{{spot.cityName}}</text>
+      <text wx:if="{{spot.bestSeason}}" class="dot">·</text>
+      <text class="season line-1">{{spot.bestSeason}}</text>
+    </view>
+    <view wx:if="{{spot.tags.length}}" class="tag-row">
+      <text wx:for="{{spot.tags}}" wx:key="*this" class="tag">{{item}}</text>
+    </view>
+    <view class="bottom-row">
+      <text class="ticket">{{ticketText}}</text>
+      <text class="stat">♡ {{spot.favoriteCount || 0}}</text>
+    </view>
+  </view>
+</view>

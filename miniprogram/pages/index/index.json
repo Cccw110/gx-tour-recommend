@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "spot-card": "/components/spot-card/index",
+    "empty": "/components/empty/index"
+  },
+  "navigationBarTitleText": "云游广西",
+  "enablePullDownRefresh": true
+}

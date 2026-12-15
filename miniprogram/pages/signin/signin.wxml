@@ -1,0 +1,59 @@
+<view class="signin-page">
+  <view wx:if="{{loading}}" class="loading">加载中…</view>
+
+  <block wx:else>
+    <!-- 积分卡 -->
+    <view class="points-card">
+      <view class="points-label">我的积分</view>
+      <view class="points-num">{{totalPoints}}</view>
+      <view class="points-tip">每日签到 +5 分，连续 7 天额外 +5 分</view>
+
+      <view class="sign-btn {{signedToday ? 'done' : ''}}" bindtap="sign">
+        {{signedToday ? '今日已签到' : (signing ? '签到中…' : '立即签到')}}
+      </view>
+    </view>
+
+    <!-- 统计 -->
+    <view class="stat-row">
+      <view class="stat-item card">
+        <text class="stat-num">{{continuousDays}}</text>
+        <text class="stat-label">连续签到（天）</text>
+      </view>
+      <view class="stat-item card">
+        <text class="stat-num">{{monthDays}}</text>
+        <text class="stat-label">本月签到（天）</text>
+      </view>
+    </view>
+
+    <!-- 签到日历 -->
+    <view class="calendar-card card">
+      <view class="calendar-head">
+        <text class="calendar-title">签到日历</text>
+        <text class="calendar-month">{{monthLabel}}</text>
+      </view>
+      <view class="week-row">
+        <text class="week-cell" wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="day-grid">
+        <view
+          class="day-cell {{item.empty ? 'empty' : ''}} {{item.signed ? 'signed' : ''}} {{item.today ? 'today' : ''}}"
+          wx:for="{{calendar}}"
+          wx:key="key"
+        >
+          <block wx:if="{{!item.empty}}">
+            <text class="day-num">{{item.day}}</text>
+            <text wx:if="{{item.signed}}" class="day-dot">✓</text>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <!-- 规则 -->
+    <view class="rule-card">
+      <view class="rule-title">积分规则</view>
+      <view class="rule-line">1. 每日签到可获得 5 积分；</view>
+      <view class="rule-line">2. 连续签到满 7 天，当天额外奖励 5 积分；</view>
+      <view class="rule-line">3. 积分可用于后续门票抵扣与文创兑换（演示版仅展示）。</view>
+    </view>
+  </block>
+</view>

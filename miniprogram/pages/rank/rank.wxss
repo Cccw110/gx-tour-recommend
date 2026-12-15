@@ -1,0 +1,142 @@
+.rank-page {
+  padding-bottom: 40rpx;
+}
+
+.rank-hero {
+  padding: 44rpx 32rpx 76rpx;
+  background: linear-gradient(150deg, #0f7b6c, #17998a);
+}
+
+.hero-title {
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 2rpx;
+}
+
+.hero-sub {
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.tabs {
+  display: flex;
+  margin: -46rpx 24rpx 0;
+  padding: 10rpx;
+  position: relative;
+  z-index: 2;
+}
+
+.tab {
+  flex: 1;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27rpx;
+  color: var(--text-sub);
+  border-radius: 14rpx;
+}
+
+.tab.active {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.list {
+  margin: 26rpx 24rpx 0;
+}
+
+.rank-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  margin-bottom: 18rpx;
+}
+
+.rank-no {
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--text-light);
+  background: #f2f6f5;
+  flex-shrink: 0;
+}
+
+.rank-no.r1 {
+  color: #fff;
+  background: linear-gradient(135deg, #ffcf5c, #ff9a3c);
+}
+
+.rank-no.r2 {
+  color: #fff;
+  background: linear-gradient(135deg, #c9d6df, #9fb0bd);
+}
+
+.rank-no.r3 {
+  color: #fff;
+  background: linear-gradient(135deg, #e3a97b, #c9805a);
+}
+
+.cover {
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 14rpx;
+  margin-left: 18rpx;
+  background: #eef2f1;
+  flex-shrink: 0;
+}
+
+.info {
+  flex: 1;
+  margin-left: 18rpx;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.name-row {
+  display: flex;
+  align-items: center;
+}
+
+.name {
+  font-size: 29rpx;
+  font-weight: 600;
+  max-width: 340rpx;
+  margin-right: 10rpx;
+}
+
+.city {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: var(--text-sub);
+}
+
+.metric {
+  margin-top: 10rpx;
+  display: flex;
+  align-items: baseline;
+}
+
+.metric-value {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.metric-unit {
+  margin-left: 8rpx;
+  font-size: 22rpx;
+  color: var(--text-light);
+}
+
+.rank-row.top .metric-value {
+  color: #ff7a45;
+}
